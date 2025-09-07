@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Auth</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(270deg, #7267E2, #8a7dff, #b9aaff);
+      background-size: 600% 600%;
+      animation: gradientBG 12s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .wrapper {
+      display: flex;
+      width: 95%;
+      max-width: 1200px;
+      height: 720px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Forms Container */
+    .form-container {
+      flex: 1.2;
+      padding: 60px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    h2 {
+      color: #7267E2;
+      margin-bottom: 12px;
+      font-size: 34px;
+      animation: popIn 1s ease forwards; /* pop-in animation */
+    }
+
+    p {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #7267E2;
+      box-shadow: 0 0 8px rgba(114, 103, 226, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #7267E2, #8a7dff);
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #5b4ec7, #7267E2);
+      box-shadow: 0 6px 15px rgba(114, 103, 226, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .link {
+      margin-top: 25px;
+      font-size: 15px;
+    }
+
+    .link a {
+      text-decoration: none;
+      color: #7267E2;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hide signup initially */
+    #signup-form {
+      display: none;
+    }
+
+    /* Right side: Quotes panel */
+    .quote-panel {
+      flex: 1;
+      background: linear-gradient(135deg, #5b4ec7, #7267E2);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .quote-panel h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .quote-panel p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .stickers {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .stickers img {
+      width: 60px;
+      height: 60px;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+      transition: transform 0.3s ease;
+    }
+
+    .stickers img:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    /* Checkbox styling */
+    .remember-me {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      margin-top: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .remember-me input[type="checkbox"] {
+      accent-color: #7267E2;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Pop-in animation */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      60% { opacity: 1; transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Forms Container -->
+    <div class="form-container">
+      <!-- Login Form -->
+      <form id="login-form">
+        <h2>Welcome Back</h2>
+        <p>Please login to continue</p>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <div class="remember-me">
+          <input type="checkbox" id="remember">
+          <label for="remember">Remember me</label>
+        </div>
+        <button type="submit">Login</button>
+        <div class="link">
+          Don’t have an account? <a onclick="toggleForms()">Sign Up</a>
+        </div>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form">
+        <h2>Create Account</h2>
+        <p>Please fill in your details to get started</p>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Confirm Password" required>
+        <input type="text" placeholder="Blood Group (Optional)">
+        <input type="number" placeholder="Age (Optional)">
+        <select>
+          <option value="" disabled selected>Gender (Optional)</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <button type="submit">Sign Up</button>
+        <div class="link">
+          Already have an account? <a onclick="toggleForms()">Login</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Quote Panel -->
+    <div class="quote-panel">
+      <h3>🌸 "Health is the greatest gift, contentment the greatest wealth." 🌸</h3>
+      <p>Our system helps you manage hospital services with ease and peace of mind.  
+      Create your account today and take the first step towards better care.</p>
+      <div class="stickers">
+        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" alt="Hospital Icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/1040/1040230.png" alt="Doctor Icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/2913/2913465.png" alt="Health Icon">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleForms() {
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      if (loginForm.style.display === 'none') {
+        loginForm.style.display = 'block';
+        signupForm.style.display = 'none';
+      } else {
+        loginForm.style.display = 'none';
+        signupForm.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
